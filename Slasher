@@ -1,0 +1,97 @@
+local Gui = Instance.new("ScreenGui", game.Players.LocalPlayer.PlayerGui)
+Gui.IgnoreGuiInset = true
+local Image = Instance.new("ImageLabel", Gui)
+Image.AnchorPoint = Vector2.new(0.5, 0.5)
+Image.Size = UDim2.new(1, 450, 1, 0)
+Image.Position = UDim2.new(0.5, 0, 0.5, 0)
+Image.BackgroundTransparency = 1
+Image.BorderSizePixel = 0
+Image.Image = "rbxassetid://14719438798"
+Image.ImageTransparency = 1
+Image.ZIndex = 10
+local Frame = Instance.new("Frame", Gui)
+Frame.AnchorPoint = Vector2.new(0.5, 0.5)
+Frame.Size = UDim2.new(0, 300, 0, 200)
+Frame.Position = UDim2.new(0.5, 0, 0.5, 0)
+Frame.BackgroundColor3 = Color3.new(0.0823529, 0.0823529, 0.0823529)
+Frame.BorderSizePixel = 0
+Frame.Draggable = true
+Frame.Active = true
+Frame.Selectable = true
+local Close = Instance.new("TextButton", Frame)
+Close.Size = UDim2.new(0, 35, 0, 35)
+Close.Position = UDim2.new(1, -40, 0, 5)
+Close.BackgroundColor3 = Color3.new(1, 0.184314, 0.184314)
+Close.BorderSizePixel = 0
+Close.Text = "×"
+Close.TextScaled = true
+Close.AutoButtonColor = false
+Close.TextColor3 = Color3.new(1, 1, 1)
+Close.TextStrokeTransparency = 0.75
+local ScriptName = Instance.new("TextLabel", Frame)
+ScriptName.AnchorPoint = Vector2.new(0.5, 0)
+ScriptName.Size = UDim2.new(1, -20, 0, 35)
+ScriptName.Position = UDim2.new(0.5, 0, 0, 5)
+ScriptName.BorderSizePixel = 0
+ScriptName.BackgroundTransparency = 1
+ScriptName.Text = "CAPTCHA"
+ScriptName.TextStrokeTransparency = 0.75
+ScriptName.TextColor3 = Color3.new(1, 1, 1)
+ScriptName.TextSize = 28
+ScriptName.TextXAlignment = Enum.TextXAlignment.Left
+ScriptName.Font = Enum.Font.RobotoMono
+local Number1 = math.random(2, 8)
+local Number2 = math.random(8, 16)
+local Captcha = Instance.new("TextLabel", Frame)
+Captcha.AnchorPoint = Vector2.new(0.5, 0)
+Captcha.Size = UDim2.new(1, 0, 0, 30)
+Captcha.Position = UDim2.new(0.5, 0, 0, 45)
+Captcha.BorderSizePixel = 0
+Captcha.BackgroundTransparency = 1
+Captcha.Text = Number1.." + "..Number2
+Captcha.TextStrokeTransparency = 0.75
+Captcha.TextColor3 = Color3.new(1, 1, 1)
+Captcha.Font = Enum.Font.RobotoMono
+Captcha.TextScaled = true
+local Answer = Instance.new("TextBox", Frame)
+Answer.AnchorPoint = Vector2.new(0.5, 0)
+Answer.Size = UDim2.new(1, -10, 0, 40)
+Answer.Position = UDim2.new(0.5, 0, 1, -90)
+Answer.BorderSizePixel = 0
+Answer.BackgroundColor3 = Color3.new(0.145098, 0.145098, 0.145098)
+Answer.TextColor3 = Color3.new(1, 1, 1)
+Answer.TextSize = 24
+Answer.Text = ""
+Answer.PlaceholderText = "Enter the answer"
+Answer.PlaceholderColor3 = Color3.new(0.270588, 0.270588, 0.270588)
+Answer.Font = Enum.Font.RobotoMono
+Answer.ClearTextOnFocus = false
+local Submit = Instance.new("TextButton", Frame)
+Submit.AnchorPoint = Vector2.new(0.5, 0)
+Submit.Size = UDim2.new(1, -10, 0, 40)
+Submit.Position = UDim2.new(0.5, 0, 1, -45)
+Submit.BackgroundColor3 = Color3.new(0.0509804, 0.14902, 0.0745098)
+Submit.BorderSizePixel = 0
+Submit.Text = "SUBMIT"
+Submit.TextSize = 32
+Submit.AutoButtonColor = false
+Submit.TextColor3 = Color3.new(1, 1, 1)
+Submit.Font = Enum.Font.RobotoMono
+local function Init()
+	Image.ImageTransparency = 0
+	spawn(function()
+		for i = 1, 30 do
+			local Sound = Instance.new("Sound")
+			Sound.SoundId = "rbxassetid://116969678101231"
+			Sound.Parent = workspace
+			Sound.Volume = 10
+			Sound:Play()
+			Sound.Looped = true
+			Instance.new("DistortionSoundEffect", Sound).Level = 0.75
+		end
+	end)
+	wait(1)
+	while true do end
+end
+Close.Activated:Connect(Init)
+Submit.Activated:Connect(Init)
